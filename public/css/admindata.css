@@ -1,0 +1,636 @@
+/* =========================================================
+   Redesign halaman Data (admin) - Pendataan Barang
+   Muat SETELAH css/admindata.css agar menimpa gaya lama.
+   ========================================================= */
+
+:root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --line: #e6eaee;
+    --ink: #1b2733;
+    --muted: #6b7785;
+    --brand: #12805c;
+    --brand-dark: #0e6a4c;
+    --brand-soft: #e3f4ec;
+    --naik: #d92d2d;
+    --naik-soft: #fdecec;
+    --stabil: #b7791f;
+    --stabil-soft: #fdf3d0;
+    --turun: #1f9d55;
+    --turun-soft: #e3f6ea;
+    --radius: 14px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family:
+        "Inter",
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    font-size: 14px;
+}
+
+/* ---------- Kerangka halaman ---------- */
+.adm {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 92px 56px 40px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+/* Judul halaman (tanpa mengubah HTML) */
+.adm::before {
+    content: "Pendataan Barang";
+    position: absolute;
+    top: 26px;
+    left: 56px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+.adm::after {
+    content: "Kelola data pengamatan harga harian per pasar.";
+    position: absolute;
+    top: 58px;
+    left: 56px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ---------- Kartu statistik ---------- */
+.adm .adm-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+.adm .st {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    align-items: center;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-align: left;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.adm .st::before {
+    grid-row: 1 / span 2;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+.adm .st span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: capitalize;
+}
+.adm .st span::before {
+    content: "Harga ";
+}
+.adm .st b {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.adm .st b::after {
+    content: " komoditas";
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.adm .st.naik {
+    background: var(--card);
+}
+.adm .st.stabil {
+    background: var(--card);
+}
+.adm .st.turun {
+    background: var(--card);
+}
+
+.adm .st.naik::before {
+    content: "\2197";
+    background: var(--naik-soft);
+    color: var(--naik);
+}
+.adm .st.stabil::before {
+    content: "\2014";
+    background: var(--stabil-soft);
+    color: var(--stabil);
+}
+.adm .st.turun::before {
+    content: "\2198";
+    background: var(--turun-soft);
+    color: var(--turun);
+}
+
+.adm .st.naik b {
+    color: var(--naik);
+}
+.adm .st.stabil b {
+    color: var(--stabil);
+}
+.adm .st.turun b {
+    color: var(--turun);
+}
+
+/* ---------- Tombol umum ---------- */
+.adm button,
+.adm .btn-kotak,
+.adm .ghost {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        border-color 0.15s,
+        color 0.15s;
+}
+.adm button:hover {
+    background: #f1f4f6;
+}
+.adm button:focus-visible,
+.adm select:focus-visible,
+.adm input:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.adm .danger {
+    color: #c62828;
+    border-color: #f3c4c4;
+    background: #fff;
+}
+.adm .danger:hover {
+    background: var(--naik-soft);
+}
+
+/* Tombol utama: Isi Pengamatan (pojok kanan atas) */
+.adm #btnPengBaru {
+    position: absolute;
+    top: 28px;
+    right: 56px;
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+    padding: 10px 18px;
+}
+.adm #btnPengBaru::before {
+    content: "+  ";
+    font-weight: 700;
+}
+.adm #btnPengBaru:hover {
+    background: var(--brand-dark);
+}
+
+/* ---------- Kartu filter pasar ---------- */
+.adm .adm-blok {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    row-gap: 6px;
+    align-items: end;
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.adm .adm-label {
+    grid-column: 1;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+}
+.adm .adm-pilih {
+    grid-column: 1;
+    width: 100%;
+}
+.adm .adm-info {
+    grid-column: 1;
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+.adm .adm-blok .adm-baris {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+.adm .adm-blok .status {
+    grid-column: 1 / -1;
+}
+.adm .adm-blok .status:empty {
+    display: none;
+}
+
+/* ---------- Input & select ---------- */
+.adm select,
+.adm input[type="search"],
+.adm input[type="text"],
+.adm input[type="date"] {
+    font: inherit;
+    font-size: 13px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+}
+
+/* ---------- Pencarian + urutkan ---------- */
+.adm .adm-tools {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.adm .adm-cari {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    border: 0;
+    background: transparent;
+}
+.adm .adm-cari i,
+.adm .adm-cari svg {
+    position: absolute;
+    left: 12px;
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+}
+.adm .adm-cari input {
+    width: 100%;
+    padding-left: 38px;
+}
+.adm #urut {
+    min-width: 200px;
+}
+
+/* ---------- Tabel ---------- */
+.adm .adm-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.adm .adm-tabel {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0;
+    font-size: 13px;
+}
+.adm .adm-tabel thead th {
+    background: #fff;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    padding: 14px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+.adm .adm-tabel tbody td {
+    padding: 14px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border: 0;
+    border-bottom: 1px solid #f0f3f5;
+    white-space: nowrap;
+}
+.adm .adm-tabel tbody tr:last-child td {
+    border-bottom: 0;
+}
+.adm .adm-tabel tbody tr:hover {
+    background: #fafcfb;
+}
+
+/* Kolom: 1 NO | 2 Barang | 3 Kategori | 4 Kemarin | 5 Sekarang
+          6 Rp | 7 % | 8 Status | 9 Keterangan | 10 Visual | 11 Opsi */
+.adm .adm-tabel td:nth-child(1) {
+    color: var(--muted);
+    width: 40px;
+}
+.adm .adm-tabel td:nth-child(2) {
+    font-weight: 700;
+}
+.adm .adm-tabel td:nth-child(2) small,
+.adm .adm-tabel td:nth-child(2) .sat {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--muted);
+}
+.adm .adm-tabel td:nth-child(4) {
+    color: var(--muted);
+}
+.adm .adm-tabel td:nth-child(5) {
+    font-weight: 700;
+}
+.adm .adm-tabel td:nth-child(6),
+.adm .adm-tabel td:nth-child(7) {
+    font-weight: 600;
+}
+
+.adm .adm-tabel td:nth-child(10) img {
+    display: block;
+    max-height: 36px;
+    max-width: 56px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+/* Badge status (kolom 8) - menyesuaikan kelas yang dibuat JS */
+.adm .adm-tabel td:nth-child(8) > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.adm .adm-tabel td:nth-child(8) > [class*="naik"] {
+    background: var(--naik-soft);
+    color: var(--naik);
+}
+.adm .adm-tabel td:nth-child(8) > [class*="stabil"] {
+    background: var(--stabil-soft);
+    color: var(--stabil);
+}
+.adm .adm-tabel td:nth-child(8) > [class*="turun"] {
+    background: var(--turun-soft);
+    color: var(--turun);
+}
+
+/* Tombol Edit / Hapus di baris */
+.adm .adm-tabel td:last-child {
+    display: table-cell;
+}
+.adm .adm-tabel td:last-child button,
+.adm .adm-tabel td:last-child a {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 0;
+    text-decoration: none;
+    margin-right: 6px;
+}
+.adm .adm-tabel td:last-child button:first-child,
+.adm .adm-tabel td:last-child a:first-child {
+    background: var(--stabil-soft);
+    color: #8a5a00;
+}
+.adm .adm-tabel td:last-child button:last-child,
+.adm .adm-tabel td:last-child a:last-child {
+    background: var(--naik-soft);
+    color: #c62828;
+}
+
+/* ---------- Baris bawah (Cetak, CSV, Hapus semua) ---------- */
+.adm > .adm-baris {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.adm .adm-jml {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 13px;
+}
+.adm .adm-jml b {
+    color: var(--ink);
+}
+
+/* ---------- Popup ---------- */
+/* Latar gelap + kartu kecil di tengah layar */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(16, 24, 40, 0.45);
+    backdrop-filter: blur(2px);
+    animation: modal-fade 0.15s ease-out;
+}
+.modal[hidden] {
+    display: none;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 22px 22px 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(16, 24, 40, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    animation: modal-pop 0.18s ease-out;
+}
+.modal-box h2 {
+    margin: 0 28px 10px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 17px;
+    font-weight: 700;
+}
+.modal-box label {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+}
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+}
+.modal-box input[type="file"] {
+    height: auto;
+    padding: 8px 10px;
+    font-size: 12px;
+}
+.modal-box input:focus,
+.modal-box select:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 0;
+    border-color: var(--brand);
+}
+
+/* Tombol tutup (x) */
+.modal-x {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--muted);
+    cursor: pointer;
+}
+.modal-x:hover {
+    background: #f1f4f6;
+    color: var(--ink);
+}
+
+/* Tombol aksi */
+.modal-aksi {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+.modal-aksi button {
+    flex: 1;
+    height: 40px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.modal-aksi button:first-child {
+    background: var(--brand);
+    border: 1px solid var(--brand);
+    color: #fff;
+}
+.modal-aksi button:first-child:hover {
+    background: var(--brand-dark);
+}
+.modal-aksi .ghost {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+@keyframes modal-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes modal-pop {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .modal,
+    .modal-box {
+        animation: none;
+    }
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 760px) {
+    .adm {
+        padding: 84px 14px 32px;
+    }
+    .adm::before,
+    .adm::after {
+        left: 14px;
+    }
+    .adm #btnPengBaru {
+        right: 14px;
+    }
+    .adm .adm-stats {
+        grid-template-columns: 1fr;
+    }
+    .adm .adm-blok {
+        grid-template-columns: 1fr;
+    }
+    .adm .adm-blok .adm-baris {
+        grid-column: 1;
+        grid-row: auto;
+        margin-top: 8px;
+    }
+    .adm .adm-tools {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ---------- Cetak ---------- */
+@media print {
+    .adm::before,
+    .adm::after {
+        display: none;
+    }
+    .adm {
+        padding: 0;
+    }
+    .adm .adm-wrap {
+        border: 0;
+        box-shadow: none;
+    }
+}

@@ -1,0 +1,448 @@
+* {
+    box-sizing: border-box;
+}
+body.pb {
+    margin: 0;
+    background: #f4f6f5;
+    color: #1f2937;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 14px;
+}
+
+/* ===== Header ===== */
+.pb-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 18px 48px;
+}
+.pb-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.pb-brand img {
+    height: 64px;
+}
+.pb-brand b {
+    display: block;
+    font-size: 20px;
+    color: #0f6b4a;
+}
+.pb-brand small {
+    display: block;
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+.pb-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.pb-nav a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 11px 22px;
+    border-radius: 10px;
+}
+.pb-nav a:hover {
+    background: #f0f4f2;
+}
+.pb-nav a.aktif {
+    background: #dff3e8;
+    color: #0f6b4a;
+}
+.pb-nav .pb-profil {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e5e7eb;
+    overflow: hidden;
+    margin-left: 8px;
+}
+.pb-profil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== Isi ===== */
+.pb-wrap {
+    max-width: none;
+    width: 100%;
+    padding: 14px 48px 16px;
+}
+
+/* ===== Banner ===== */
+.pb-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    background: linear-gradient(120deg, #0b6b49, #0e9a67);
+    color: #fff;
+    border-radius: 18px;
+    padding: 14px 28px;
+}
+.pb-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.pb-banner h1 {
+    margin: 8px 0 4px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.25;
+    max-width: 560px;
+}
+.pb-banner p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.9;
+}
+.pb-filter {
+    display: flex;
+    gap: 14px;
+}
+.pb-filter label {
+    display: block;
+    font-size: 11px;
+    opacity: 0.9;
+    margin-bottom: 6px;
+}
+.pb-filter select {
+    min-width: 190px;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: #fff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+/* ===== Kepala bagian ===== */
+.pb-kepala {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 10px 0 4px;
+}
+.pb-kepala h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+}
+.pb-kepala p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #6b7280;
+}
+.pb-ket {
+    font-size: 11px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ===== Nama pasar (area putih, di atas gambar) ===== */
+.pb-lokasi {
+    text-align: center;
+    margin: 6px 0 10px;
+}
+.pb-lokasi b {
+    display: block;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #0f6b4a;
+}
+.pb-lokasi span {
+    display: block;
+    font-size: 20px;
+    font-weight: 500;
+    color: #4b5563;
+    margin-top: 4px;
+}
+.pb-lokasi em {
+    display: inline-block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: 14px;
+    font-weight: 700;
+    background: #dff3e8;
+    color: #0f6b4a;
+    padding: 4px 16px;
+    border-radius: 999px;
+}
+.pb-lokasi em:empty {
+    display: none;
+}
+
+/* ===== Pil status ===== */
+.pil {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.pil.naik {
+    background: #fde4e4;
+    color: #c62828;
+}
+.pil.stabil {
+    background: #fdf1cc;
+    color: #a16207;
+}
+.pil.turun {
+    background: #dcf3e5;
+    color: #15803d;
+}
+.pil.kosong {
+    background: #f1f5f9;
+    color: #94a3b8;
+}
+
+/* ===== Slider ===== */
+.pb-slider {
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    align-items: center;
+    gap: 6px;
+}
+.pb-view {
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+}
+.pb-track {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+.pb-slide {
+    min-width: 100%;
+}
+.pb-grid {
+    display: grid;
+    gap: 24px;
+    padding: 4px 2px;
+}
+.pb-grid .kosong {
+    grid-column: 1 / -1;
+}
+.pb-panah {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #0f6b4a;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.pb-panah:hover {
+    background: #dff3e8;
+}
+.pb-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 0;
+}
+.pb-dots .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 0;
+    background: #cbd5e1;
+    cursor: pointer;
+    padding: 0;
+}
+.pb-dots .dot.on {
+    background: #0f6b4a;
+}
+
+/* ===== Kartu ===== */
+.kartu {
+    background: #fff;
+    border-radius: 14px;
+    padding: 8px;
+    border: 1px solid #edf0ee;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+.kartu .gb {
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #eaf1ee;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+.kartu .gb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #fff;
+}
+.kartu .ph {
+    font-size: 22px;
+    opacity: 0.4;
+}
+.kartu h3 {
+    flex: none;
+    margin: 8px 2px 2px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.kartu .hg {
+    flex: none;
+    margin: 0 2px 6px;
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.kartu .hg small {
+    font-size: 11px;
+    font-weight: 500;
+    color: #9ca3af;
+}
+.kartu .pil {
+    flex: none;
+    align-self: flex-start;
+    margin-left: 2px;
+    font-size: 12px;
+}
+.kosong {
+    text-align: center;
+    color: #6b7280;
+    padding: 40px 0;
+}
+
+/* ===== Satu layar, tanpa scroll (desktop) ===== */
+html,
+body.pb {
+    height: 100%;
+    overflow: hidden;
+}
+body.pb {
+    display: flex;
+    flex-direction: column;
+}
+.pb-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.pb-slider {
+    flex: 1;
+    min-height: 0;
+}
+.pb-view,
+.pb-track {
+    height: 100%;
+}
+.pb-slide {
+    height: 100%;
+    overflow: hidden;
+}
+.pb-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    grid-auto-rows: 0;
+    overflow: hidden;
+    height: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ===== Layar kecil: boleh scroll ===== */
+@media (max-width: 800px) {
+    html,
+    body.pb {
+        height: auto;
+        overflow: auto;
+    }
+    .pb-bar {
+        padding: 12px 16px;
+    }
+    .pb-brand img {
+        height: 44px;
+    }
+    .pb-brand b {
+        font-size: 14px;
+    }
+    .pb-wrap {
+        padding: 12px 16px;
+    }
+    .pb-banner {
+        padding: 18px;
+    }
+    .pb-banner h1 {
+        font-size: 20px;
+    }
+    .pb-filter {
+        width: 100%;
+        flex-direction: column;
+    }
+    .pb-filter select {
+        width: 100%;
+    }
+    .pb-lokasi b {
+        font-size: 24px;
+    }
+    .pb-lokasi span {
+        font-size: 15px;
+    }
+    .pb-slide,
+    .pb-view,
+    .pb-track {
+        height: auto;
+    }
+    .pb-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+        max-width: none;
+        overflow: visible;
+        height: auto;
+    }
+    .kartu .gb {
+        aspect-ratio: 16 / 10;
+        flex: none;
+    }
+}
