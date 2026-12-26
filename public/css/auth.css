@@ -6,12 +6,8 @@
 *::after {
     box-sizing: border-box;
 }
-html,
 body {
     margin: 0;
-}
-
-body {
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -21,17 +17,14 @@ body {
     color: #14241e;
     background-color: #e7f0ec;
     background-image:
-        linear-gradient(rgba(231, 240, 236, 0.6), rgba(231, 240, 236, 0.82)),
-        url("../public/img/bg-auth.jpeg");
+        linear-gradient(rgba(231, 240, 236, 0.4), rgba(231, 240, 236, 0.6)),
+        url("/img/bg-auth.jpeg");
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     background-attachment: fixed;
 }
 
-.auth-card {
-    position: relative;
-    z-index: 1;
-}
 /* Merek di atas */
 .brand {
     text-align: center;

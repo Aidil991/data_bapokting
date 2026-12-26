@@ -328,23 +328,32 @@ body.pb {
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
-.kartu .hg {
+/* Harga dan status sejajar, ukuran huruf sama */
+.kartu .baris-harga {
     flex: none;
-    margin: 0 2px 6px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; /* status turun ke bawah hanya jika kartu terlalu sempit */
+    gap: 4px 10px;
+    margin: 0 2px 2px;
+}
+.kartu .hg,
+.kartu .baris-harga .pil {
     font-size: 20px;
     font-weight: 800;
+    line-height: 1.4;
     white-space: nowrap;
+}
+.kartu .hg {
+    margin: 0;
 }
 .kartu .hg small {
     font-size: 11px;
     font-weight: 500;
     color: #9ca3af;
 }
-.kartu .pil {
-    flex: none;
-    align-self: flex-start;
-    margin-left: 2px;
-    font-size: 12px;
+.kartu .baris-harga .pil {
+    padding: 0 12px;
 }
 .kosong {
     text-align: center;
@@ -444,5 +453,40 @@ body.pb {
     .kartu .gb {
         aspect-ratio: 16 / 10;
         flex: none;
+    }
+}
+
+/* ===== Halaman pedagang: semua barang satu pasar dalam satu slide ===== */
+@media (min-width: 801px) {
+    body.pb-pedagang .pb-slide {
+        overflow-y: auto;
+    }
+    body.pb-pedagang .pb-grid {
+        grid-template-rows: none;
+        grid-auto-rows: 270px;
+        height: auto;
+        overflow: visible;
+        padding-bottom: 12px;
+    }
+}
+
+/* ===== Nama pasar + tanggal berdampingan ===== */
+.pb-nama {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 16px;
+}
+.pb-nama time {
+    font-size: 20px;
+    font-weight: 500;
+    color: #4b5563;
+    padding-left: 16px;
+    border-left: 2px solid #cbd5e1;
+}
+@media (max-width: 800px) {
+    .pb-nama time {
+        font-size: 15px;
     }
 }

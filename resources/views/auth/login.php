@@ -20,8 +20,8 @@ include resource_path('views/partials/auth_header.php');
 
 <form method="POST" action="<?= route('login') ?>">
     <?= csrf_field() ?>
-    <label>Email</label>
-    <input type="email" name="email" value="<?= e(old('email')) ?>" required autofocus>
+   <label>Email atau Username</label>
+   <input type="text" name="login" value="<?= e(old('login')) ?>" required autofocus>
 
     <label>Password</label>
     <div class="pw-wrap">
@@ -35,6 +35,6 @@ include resource_path('views/partials/auth_header.php');
 
 <p class="links">
     <a href="<?= route('password.request') ?>">Lupa password?</a> |
-    <a href="<?= route('register') ?>">Daftar</a>
+    <a href="<?= route('register') ?>">Daftar sebagai pedagang</a>
 </p>
 <?php include resource_path('views/partials/auth_footer.php'); ?>

@@ -10,7 +10,7 @@ $user = Auth::user();
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="csrf-token" content="<?= csrf_token() ?>" />
-  <title>Dashboard Pedagang</title>
+  <title>Dashboard User</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +26,8 @@ $user = Auth::user();
       </div>
     </div>
     <nav class="pb-nav">
-      <a href="<?= route('pedagang.dashboard') ?>" class="aktif">Beranda</a>
+      <!-- PEDAGANG: ganti route ke 'pedagang.dashboard' -->
+      <a href="<?= route('user.dashboard') ?>" class="aktif">Beranda</a>
       <a href="<?= route('kontak') ?>">Kontak</a>
       <a href="<?= route('kontak') ?>" class="pb-profil" aria-label="Profil">
         <?php if (!empty($user->foto)): ?>
@@ -41,13 +42,9 @@ $user = Auth::user();
       <div>
         <span class="pb-tag">INFORMASI HARGA HARIAN</span>
         <h1>Daftar Harga Rata-rata Komoditas Barang Pokok</h1>
-        <p id="subJudul">Hasil rata-rata dari pasar pantauan di Kabupaten Karawang</p>
+        <p>Hasil rata-rata pasar pantauan di Kabupaten Karawang</p>
       </div>
       <div class="pb-filter">
-        <div>
-          <label for="pilihTgl">Tanggal</label>
-          <select id="pilihTgl"></select>
-        </div>
         <div>
           <label for="pilihPasar">Pasar yang diamati</label>
           <select id="pilihPasar"></select>
@@ -68,15 +65,24 @@ $user = Auth::user();
       </div>
     </section>
 
+    <div class="pb-lokasi">
+      <div class="pb-nama">
+        <b id="namaPasar">-</b>
+        <time id="tglAktif"></time>
+      </div>
+      <span id="alamatPasar"></span>
+      <em id="infoKategori"></em>
+    </div>
+
     <section class="pb-slider">
-     <button type="button" class="pb-panah" id="gPrev" aria-label="Pasar sebelumnya">&#10094;</button>
-     <div class="pb-view" id="gView"><div class="pb-track" id="track"></div></div>
-     <button type="button" class="pb-panah" id="gNext" aria-label="Pasar berikutnya">&#10095;</button>
+      <button type="button" class="pb-panah" id="gPrev" aria-label="Sebelumnya">&#10094;</button>
+      <div class="pb-view" id="gView"><div class="pb-track" id="track"></div></div>
+      <button type="button" class="pb-panah" id="gNext" aria-label="Berikutnya">&#10095;</button>
     </section>
-  <div class="pb-dots" id="dots"></div>
+    <div class="pb-dots" id="dots"></div>
   </main>
 
   <script>window.API = { semua: "<?= route('pengamatan.semua') ?>" };</script>
-  <script src="<?= asset('js/pedagang.js') ?>"></script>
+  <script src="<?= asset('js/userdash.js') ?>"></script>
 </body>
 </html>

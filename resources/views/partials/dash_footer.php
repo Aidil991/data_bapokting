@@ -1,12 +1,7 @@
 <script>feather.replace();</script>
-<script src="<?= asset('js/script.js') ?>"></script>
 <?php foreach (($extraJs ?? []) as $js): ?>
     <script src="<?= asset($js) ?>"></script>
 <?php endforeach; ?>
-<script>
-  var b = document.getElementById('burger');
-  if (b) b.onclick = function () { document.getElementById('admNav').classList.toggle('buka'); };
-</script>
 <script>
   (function () {
     var b = document.getElementById('burger');

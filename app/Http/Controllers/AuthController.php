@@ -13,13 +13,16 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-        $data = $request->validate([
-            'name'     => 'required|string|max:100',
-            'email'    => 'required|email|unique:users,email',
-            'password' => 'required|min:8|confirmed',
-        ]);
+        $data = $request->validate(
+            [
+                'name'     => 'required|string|max:100',
+                'email'    => ['required', 'email', 'max:150', 'unique:users,email', 'not_regex:/admin|disperindagkop/i'],
+                'password' => 'required|min:8|confirmed',
+            ],
+            ['email.not_regex' => 'Gunakan email pribadi. Email yang mengandung kata admin atau disperindagkop tidak boleh dipakai.']
+        );
 
-        $user = User::create($data + ['role' => 'user']); // role selalu "user"
+        $user = User::create($data + ['role' => 'pedagang']);
 
         Auth::login($user);
         $request->session()->regenerate();
@@ -29,17 +32,29 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email'    => 'required|email',
+        $data = $request->validate([
+            'login'    => 'required|string',
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        $kolom = filter_var($data['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+
+        if (Auth::attempt([$kolom => $data['login'], 'password' => $data['password']], $request->boolean('remember'))) {
+            $u = Auth::user();
+
+            // Akun admin wajib berinisial "admin" di emailnya
+            if ($u->role === 'admin' && stripos($u->email, 'admin') === false) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+                return back()->withErrors(['login' => 'Email akun admin harus mengandung kata admin.'])->onlyInput('login');
+            }
+
             $request->session()->regenerate();
             return redirect()->route('dashboard');
         }
 
-        return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+        return back()->withErrors(['login' => 'Email/username atau password salah.'])->onlyInput('login');
     }
 
     public function logout(Request $request)

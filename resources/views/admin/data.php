@@ -28,8 +28,26 @@ include resource_path('views/partials/dash_header.php');
   <section class="adm-blok noprint">
     <button type="button" class="btn-kotak" id="btnPengBaru">Isi Pengamatan</button>
 
-    <label for="pilihPengamatan" class="adm-label">Pasar Yang Diamati</label>
-    <select id="pilihPengamatan" class="adm-pilih"></select>
+    <div class="adm-filter">
+      <div class="fp-box">
+        <label for="fTahun">Tahun</label>
+        <select id="fTahun"></select>
+      </div>
+      <div class="fp-box">
+        <label for="fBulan">Bulan</label>
+        <select id="fBulan"></select>
+      </div>
+      <div class="fp-box">
+        <label for="fTanggal">Tanggal (pasar)</label>
+        <select id="fTanggal"></select>
+      </div>
+      <div class="fp-box">
+        <label for="fKategoriFilter">Kategori barang</label>
+        <select id="fKategoriFilter"></select>
+      </div>
+    </div>
+    <!-- dipakai script, tidak ditampilkan -->
+    <select id="pilihPengamatan" class="adm-pilih" hidden></select>
     <p class="adm-info" id="infoPengamatan"></p>
 
     <div class="adm-baris">

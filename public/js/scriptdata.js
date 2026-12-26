@@ -77,6 +77,112 @@ function isiPilihan() {
     $("infoPengamatan").textContent = p
         ? `Tanggal: ${p.tanggal}${p.alamat ? " · Alamat: " + p.alamat : ""}`
         : "";
+    isiFilter();
+}
+
+// ---------- Filter: Tahun > Bulan > Tanggal ----------
+const BULAN_ID = [
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
+];
+
+function isiOpsi(sel, pasangan, pilih) {
+    if (!pasangan.length) {
+        sel.innerHTML = '<option value="">(belum ada data)</option>';
+        return;
+    }
+    sel.innerHTML = pasangan
+        .map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`)
+        .join("");
+    if (
+        pilih !== undefined &&
+        pasangan.some(([v]) => String(v) === String(pilih))
+    )
+        sel.value = pilih;
+}
+
+function isiBulanTanggal(pBulan, pId) {
+    const tahun = $("fTahun").value;
+    const bulan = [
+        ...new Set(
+            state.pengamatans
+                .filter((x) => x.tanggal.startsWith(tahun))
+                .map((x) => x.tanggal.slice(5, 7)),
+        ),
+    ].sort();
+    isiOpsi(
+        $("fBulan"),
+        bulan.map((b) => [b, BULAN_ID[+b - 1]]),
+        pBulan,
+    );
+    isiTanggal(pId);
+}
+
+function isiTanggal(pId) {
+    const ym = $("fTahun").value + "-" + $("fBulan").value;
+    const list = state.pengamatans
+        .filter((x) => x.tanggal.startsWith(ym))
+        .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+    isiOpsi(
+        $("fTanggal"),
+        list.map((x) => [x.id, `${x.tanggal.slice(8, 10)} - ${x.pasar}`]),
+        pId,
+    );
+}
+
+function isiFilter() {
+    const p = aktifObj();
+    const tahun = [
+        ...new Set(state.pengamatans.map((x) => x.tanggal.slice(0, 4))),
+    ]
+        .sort()
+        .reverse();
+    isiOpsi(
+        $("fTahun"),
+        tahun.map((t) => [t, t]),
+        p ? p.tanggal.slice(0, 4) : undefined,
+    );
+    isiBulanTanggal(
+        p ? p.tanggal.slice(5, 7) : undefined,
+        p ? p.id : undefined,
+    );
+}
+
+function pilihDariFilter() {
+    const id = $("fTanggal").value;
+    if (id) muat(id).catch((err) => setStatus(err.message));
+}
+$("fTahun").addEventListener("change", () => {
+    isiBulanTanggal();
+    pilihDariFilter();
+});
+$("fBulan").addEventListener("change", () => {
+    isiTanggal();
+    pilihDariFilter();
+});
+$("fTanggal").addEventListener("change", pilihDariFilter);
+
+// ---------- Filter kategori (terisi dari barang yang sudah dimasukkan) ----------
+function isiKategoriFilter() {
+    const sel = $("fKategoriFilter");
+    const lama = sel.value;
+    const kat = [...new Set(state.items.map((x) => x.kategori))].sort((a, b) =>
+        a.localeCompare(b),
+    );
+    sel.innerHTML =
+        '<option value="">Semua kategori</option>' +
+        kat.map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+    sel.value = kat.includes(lama) ? lama : "";
 }
 
 async function muat(id) {
@@ -336,10 +442,16 @@ const badge = (x) => {
 
 function render() {
     const q = $("cari").value.trim().toLowerCase();
+    isiKategoriFilter();
+    const kat = $("fKategoriFilter").value;
     let list = state.items.filter(
         (x) =>
-            !q ||
-            [x.nama, x.kategori, x.ket].join(" ").toLowerCase().includes(q),
+            (!kat || x.kategori === kat) &&
+            (!q ||
+                [x.nama, x.kategori, x.ket]
+                    .join(" ")
+                    .toLowerCase()
+                    .includes(q)),
     );
     const mode = $("urut").value;
     list.sort((a, b) => {
@@ -367,7 +479,7 @@ function render() {
     if (!list.length) {
         tb.innerHTML = `<tr><td colspan="11" class="empty">${
             state.items.length
-                ? "Tidak ada barang yang cocok dengan pencarian."
+                ? "Tidak ada barang yang cocok dengan pencarian atau filter."
                 : state.aktif
                   ? "Belum ada barang. Klik Isi Tabel untuk menambah."
                   : "Belum ada pengamatan. Klik Isi Pengamatan."
@@ -427,6 +539,7 @@ $("isi").addEventListener("click", async (e) => {
 });
 
 $("cari").addEventListener("input", render);
+$("fKategoriFilter").addEventListener("change", render);
 $("urut").addEventListener("change", render);
 $("btnCetak").onclick = () => window.print();
 $("btnHapusSemua").onclick = async () => {
@@ -716,7 +829,7 @@ $("btnImporSimpan").onclick = async () => {
         impor = null;
         await muat(r.id);
         setStatus(
-            `Impor selesai: ${r.dibuat} pengamatan baru, ${r.diperbarui} diperbarui, ${r.barang} data harga.`,
+            `Impor selesai: ${r.dibuat} pengamatan baru, ${r.diperbarui} diperbarui, ${r.barang} data harga (${r.disalin} memakai harga terakhir).`,
         );
     } catch (e) {
         setStatus(e.message);

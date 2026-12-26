@@ -9,20 +9,21 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => 'admin@example.com'],
-            [
-                'name'     => 'Administrator',
-                'password' => 'admin12345',
-                'role'     => 'admin',
-            ]
+        User::updateOrCreate(
+            ['email' => 'adminpasar@gmail.com'],
+            ['name' => 'Admini Pasar', 'password' => 'lapakRame-pasar27', 'role' => 'admin']
         );
 
-        User::firstOrCreate(
-            ['email' => 'user@example.com'],
+        User::where('role', 'user')
+            ->where('email', '!=', 'disperindagkop@gmail.com')
+            ->delete();
+
+        User::updateOrCreate(
+            ['email' => 'disperindagkop@gmail.com'],
             [
-                'name'     => 'User Contoh',
-                'password' => 'user12345',
+                'name'     => 'Disperindagkop',
+                'username' => 'disperindagkop',
+                'password' => 'Karawang-Dagang-2027',
                 'role'     => 'user',
             ]
         );

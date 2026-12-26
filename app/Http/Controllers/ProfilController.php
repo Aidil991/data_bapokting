@@ -18,11 +18,31 @@ class ProfilController extends Controller
     {
         $user = $request->user();
 
-        $data = $request->validate([
-            'name'     => 'required|string|max:100',
-            'email'    => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($user->id)],
-            'password' => 'nullable|string|min:8|confirmed',
-        ]);
+        $aturanEmail = ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($user->id)];
+        if ($user->role === 'admin') {
+            $aturanEmail[] = 'regex:/admin/i';
+        } elseif ($user->role === 'pedagang') {
+            $aturanEmail[] = 'not_regex:/admin|disperindagkop/i';
+        }
+
+        $aturanEmail = ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($user->id)];
+        if ($user->role === 'admin') {
+            $aturanEmail[] = 'regex:/admin/i';
+        } elseif ($user->role === 'pedagang') {
+            $aturanEmail[] = 'not_regex:/admin|disperindagkop/i';
+        }
+
+        $data = $request->validate(
+            [
+                'name'     => 'required|string|max:100',
+                'email'    => $aturanEmail,
+                'password' => 'nullable|string|min:8|confirmed',
+            ],
+            [
+                'email.regex'     => 'Email akun admin harus mengandung kata admin.',
+                'email.not_regex' => 'Email pedagang tidak boleh mengandung kata admin atau disperindagkop.',
+            ]
+        );
 
         $user->name = $data['name'];
         $user->email = $data['email'];

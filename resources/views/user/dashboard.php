@@ -46,10 +46,6 @@ $user = Auth::user();
       </div>
       <div class="pb-filter">
         <div>
-          <label for="pilihTgl">Tanggal</label>
-          <select id="pilihTgl"></select>
-        </div>
-        <div>
           <label for="pilihPasar">Pasar yang diamati</label>
           <select id="pilihPasar"></select>
         </div>
@@ -70,7 +66,10 @@ $user = Auth::user();
     </section>
 
     <div class="pb-lokasi">
-      <b id="namaPasar">-</b>
+      <div class="pb-nama">
+        <b id="namaPasar">-</b>
+        <time id="tglAktif"></time>
+      </div>
       <span id="alamatPasar"></span>
       <em id="infoKategori"></em>
     </div>

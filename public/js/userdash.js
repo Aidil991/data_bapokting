@@ -16,6 +16,12 @@ const esc = (s) =>
             })[c],
     );
 const tglIndo = (s) => s.split("-").reverse().join("/");
+// Hindari nama ganda: "Ayam" + "Ayam Kampung Utuh" -> "Ayam Kampung Utuh"
+const namaLengkap = (x) => {
+    const k = String(x.kategori || "").trim();
+    const n = String(x.nama || "").trim();
+    return k && !n.toLowerCase().startsWith(k.toLowerCase()) ? `${k} ${n}` : n;
+};
 const satuanPendek = (s) => {
     s = String(s || "");
     return s.toLowerCase().startsWith("rp/") ? s.slice(3) : s;
@@ -78,14 +84,21 @@ function kartu(x) {
     const harga = x.hari === null ? "-" : "Rp " + fmt.format(x.hari);
     return `<article class="kartu">
       <div class="gb">${img}</div>
-      <h3>${esc(x.kategori)} ${esc(x.nama)}</h3>
-      <p class="hg">${harga}${x.hari === null ? "" : ` <small>/${esc(satuanPendek(x.satuan))}</small>`}</p>
-      ${pil(x)}
+      <h3>${esc(namaLengkap(x))}</h3>
+      <div class="baris-harga">
+        <p class="hg">${harga}${x.hari === null ? "" : ` <small>/${esc(satuanPendek(x.satuan))}</small>`}</p>
+        ${pil(x)}
+      </div>
     </article>`;
 }
 
 // ---------- Slide: pasar > kategori > halaman (3 barang) ----------
 const PER_HALAMAN = 3;
+// Urutan tanggal: "awal" = mulai dari tanggal paling lama lalu maju,
+// "terbaru" = mulai dari tanggal paling baru.
+const MULAI_DARI = "awal";
+let tanggalList = []; // urut dari lama ke baru
+let tIdx = 0;
 let slides = [];
 let idx = 0;
 let timer = null;
@@ -135,20 +148,11 @@ function tambahSlides(pasarId, nama, alamat, items) {
     });
 }
 
-function bangunSlides() {
-    const tgl = $("pilihTgl").value;
-    let daftar;
-    if (tgl === "terbaru") {
-        const terbaru = new Map();
-        [...data]
-            .sort((a, b) => a.tanggal.localeCompare(b.tanggal) || a.id - b.id)
-            .forEach((p) => terbaru.set(p.pasar.trim().toLowerCase(), p));
-        daftar = [...terbaru.values()];
-    } else {
-        daftar = data.filter((p) => p.tanggal === tgl);
-    }
+function bangunSlides(keAkhir = false) {
+    const tgl = tanggalList[tIdx];
+    const daftar = data.filter((p) => p.tanggal === tgl);
 
-    const pakaiRata = daftar.length > 1 && tgl !== "terbaru";
+    const pakaiRata = daftar.length > 1;
     slides = [];
     if (pakaiRata) {
         tambahSlides(
@@ -190,8 +194,13 @@ function bangunSlides() {
         )
         .join("");
 
-    idx = 0;
+    idx = keAkhir ? Math.max(0, slides.length - 1) : 0;
+    // pindah tanpa animasi geser saat ganti tanggal
+    const tr = $("track");
+    tr.style.transition = "none";
     tampil();
+    void tr.offsetWidth;
+    tr.style.transition = "";
     mulaiAuto();
 }
 
@@ -199,6 +208,7 @@ function tampil() {
     $("track").style.transform = `translateX(-${idx * 100}%)`;
     if (!slides.length) return;
     const s = slides[idx];
+    $("tglAktif").textContent = tglIndo(tanggalList[tIdx]);
     $("namaPasar").textContent = s.nama;
     $("alamatPasar").textContent = s.alamat;
     $("infoKategori").textContent = s.kategori
@@ -212,6 +222,18 @@ function tampil() {
 
 function pergi(i, manual = false) {
     if (!slides.length) return;
+    // Lewat barang terakhir -> tanggal berikutnya
+    if (i >= slides.length && tanggalList.length > 1) {
+        tIdx = (tIdx + 1) % tanggalList.length;
+        bangunSlides();
+        return;
+    }
+    // Mundur dari slide pertama -> tanggal sebelumnya (slide terakhir)
+    if (i < 0 && tanggalList.length > 1) {
+        tIdx = (tIdx - 1 + tanggalList.length) % tanggalList.length;
+        bangunSlides(true);
+        return;
+    }
     idx = (i + slides.length) % slides.length;
     tampil();
     if (manual) mulaiAuto();
@@ -235,7 +257,6 @@ $("pilihPasar").addEventListener("change", (e) => {
     const i = slides.findIndex((s) => s.pasarId === e.target.value);
     if (i >= 0) pergi(i, true);
 });
-$("pilihTgl").addEventListener("change", bangunSlides);
 
 const vw = $("gView");
 vw.addEventListener("mouseenter", () => (tahan = true));
@@ -266,14 +287,8 @@ fetch(API.semua, {
                 '<div class="pb-slide"><p class="kosong">Belum ada data pengamatan.</p></div>';
             return;
         }
-        const tanggal = [...new Set(data.map((p) => p.tanggal))]
-            .sort()
-            .reverse();
-        $("pilihTgl").innerHTML =
-            '<option value="terbaru">Terbaru (semua pasar)</option>' +
-            tanggal
-                .map((t) => `<option value="${t}">${tglIndo(t)}</option>`)
-                .join("");
+        tanggalList = [...new Set(data.map((p) => p.tanggal))].sort();
+        tIdx = MULAI_DARI === "terbaru" ? tanggalList.length - 1 : 0;
         bangunSlides();
     })
     .catch((e) => {
