@@ -22,6 +22,7 @@ $inisial = mb_strtoupper(mb_substr($kata[0] ?? '', 0, 1) . (isset($kata[1]) ? mb
     <script src="https://unpkg.com/feather-icons"></script>
     <link rel="stylesheet" href="<?= asset('css/style.css') ?>" />
     <link rel="stylesheet" href="<?= asset('css/header.css') ?>" />
+    <link rel="stylesheet" href="<?= asset('css/notif.css') ?>" />
     <?php foreach (($extraCss ?? []) as $css): ?>
         <link rel="stylesheet" href="<?= asset($css) ?>" />
     <?php endforeach; ?>
@@ -54,7 +55,8 @@ $inisial = mb_strtoupper(mb_substr($kata[0] ?? '', 0, 1) . (isset($kata[1]) ? mb
           <a href="<?= route('kontak') ?>" class="<?= request()->routeIs('kontak') ? 'aktif' : '' ?>">Kontak</a>
         <?php endif; ?>
       </nav>
-
+      
+      <?php include resource_path('views/partials/notif.php'); ?>
       <a href="<?= route('kontak') ?>" class="hd-profil" aria-label="Profil">
         <span class="hd-avatar">
           <?php if (!empty($user->foto)): ?>

@@ -15,6 +15,7 @@ $user = Auth::user();
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= asset('css/userdash.css') ?>" />
+  <link rel="stylesheet" href="<?= asset('css/notif.css') ?>" />
 </head>
 <body class="pb">
   <header class="pb-bar">
@@ -29,6 +30,7 @@ $user = Auth::user();
       <!-- PEDAGANG: ganti route ke 'pedagang.dashboard' -->
       <a href="<?= route('user.dashboard') ?>" class="aktif">Beranda</a>
       <a href="<?= route('kontak') ?>">Kontak</a>
+      <?php include resource_path('views/partials/notif.php'); ?>
       <a href="<?= route('kontak') ?>" class="pb-profil" aria-label="Profil">
         <?php if (!empty($user->foto)): ?>
           <img src="<?= asset('uploads/profil/' . $user->foto) ?>" alt="">

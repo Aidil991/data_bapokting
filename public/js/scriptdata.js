@@ -749,8 +749,11 @@ function bacaImpor(baris) {
     // Cari baris header: kolom "No." dan angka 1..31
     const hi = baris.findIndex(
         (r) =>
-            String(r[0]).toLowerCase().startsWith("no") &&
-            r.some((c) => String(c) === "1"),
+            String(r[0]).trim().toLowerCase().startsWith("no") &&
+            r.some((c, i) => {
+                const n = Number(String(c).trim());
+                return i >= 3 && Number.isInteger(n) && n >= 1 && n <= 31;
+            }),
     );
     if (hi < 0)
         throw new Error(

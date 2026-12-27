@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\NotifController;
 use App\Http\Controllers\ApiHargaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController; 
@@ -34,6 +35,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
     
     Route::get('/semua-pengamatan', [BarangController::class, 'semuaPengamatan'])->name('pengamatan.semua');
+
+    Route::get('/notifikasi', [NotifController::class, 'index'])->name('notif.index');
+    Route::post('/notifikasi/baca', [NotifController::class, 'baca'])->name('notif.baca');
 
     Route::middleware('role:user')
         ->get('/user/dashboard', fn () => view('user.dashboard'))
