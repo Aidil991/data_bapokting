@@ -4,7 +4,7 @@
     <span class="nt-badge" id="ntBadge" hidden>0</span>
   </button>
   <div class="nt-panel" id="ntPanel" hidden>
-    <div class="nt-kepala">Notifikasi perubahan harga</div>
+    <div class="nt-kepala">Notifikasi</div>
     <div class="nt-isi" id="ntIsi"><p class="nt-kosong">Memuat...</p></div>
   </div>
 </div>

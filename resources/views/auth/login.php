@@ -35,6 +35,6 @@ include resource_path('views/partials/auth_header.php');
 
 <p class="links">
     <a href="<?= route('password.request') ?>">Lupa password?</a> |
-    <a href="<?= route('register') ?>">Daftar sebagai pedagang</a>
+    <a href="<?= route('register') ?>">Daftar</a>
 </p>
 <?php include resource_path('views/partials/auth_footer.php'); ?>
